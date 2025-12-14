@@ -1,37 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartMeal Planner – CPAN144 Group Project (Phase 3)
 
-## Getting Started
+## Group Members
+- Navdeep Kaur
+- Harpreet Kaur
 
-First, run the development server:
+## 1. Project Objective
+SmartMeal Planner helps users browse healthy meals, view details, and build a simple meal plan.  
+It is built with Next.js (App Router), React components, and CSS Modules.
 
+## 2. Main Features
+- Navigation between Home, About, Products, Recipes, and Contact pages.
+- Products page with:
+  - List of meals (name, price, calories).
+  - Search bar to filter meals by name.
+  - "Add to plan" button with live selected count (useState).
+- Dynamic product details page (`/products/[id]`) with description and calories.
+- Recipes page with quick recipe ideas rendered through a lazy loaded `RecipeCard` component.
+- Contact page with a controlled form (name, email, message) and a submitted confirmation.
+
+## 3. State Management
+- `useState` to manage:
+  - Selected meal count on Products page.
+  - Search term for filtering meals.
+  - Contact form input values and submitted state.
+  - (Optional) any extra state for recipes/meal plan.
+
+## 4. Performance Optimization
+- Used `next/dynamic` to lazy load the `RecipeCard` component on the Recipes page,
+  so recipe UI loads only when needed.
+- Used `next/image` for optimized image loading on the home page.
+- Next.js App Router automatically provides route-based code splitting.
+
+## 5. Code Structure
+- `app/` – route segments and pages (Home, About, Products, Recipes, Contact, dynamic product page).
+- `components/` – reusable UI: Header, Footer, Navbar, RecipeCard, MealItem, etc.
+- `styles/` – `globals.css`, `layout.css`, and `products.module.css` for CSS Modules and shared styles.
+- `public/` – static assets such as images.
+
+## 6. Team Roles & Collaboration
+- **Navdeep Kaur** – Routing setup, products and product details pages, state management, GitHub repository.
+- **Harpreet Kaur** – Styling with CSS Modules, recipes and contact pages, README and presentation slides.
+
+## 7. How to Run the Project
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# open http://localhost:3000
 # smartmeal-planner
